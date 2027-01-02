@@ -92,7 +92,7 @@ static RANGES: [ScriptRange; 64] = [
     ('\u{FB13}', '\u{FB17}', Armenian),
     ('\u{FB50}', '\u{FDFF}', Arabic),
     ('\u{FE70}', '\u{FEFF}', Arabic),
-    ('\u{FF00}', '\u{FFEF}', Hangul),
+    ('\u{FFA0}', '\u{FFDC}', Hangul),
     ('\u{10E60}', '\u{10E7F}', Arabic),
     ('\u{1EE00}', '\u{1EEFF}', Arabic),
 ];
@@ -157,7 +157,7 @@ mod tests {
             (Bengali, "ই"),
             (Katakana, "カ"),
             (Hiragana, "ひ"),
-            (Hangul, "ᄁ한"),
+            (Hangul, "ᄁ한\u{FFA1}"),
             (Greek, "φ"),
             (Kannada, "ಡ"),
             (Tamil, "ஐ"),
@@ -175,7 +175,7 @@ mod tests {
             }
         }
 
-        for ch in "\0 1-@[`{\u{7F}\u{9FCD}。\u{1F600}\u{10FFFF}".chars() {
+        for ch in "\0 1-@[`{\u{7F}\u{9FCD}。２Ａ\u{1F600}\u{10FFFF}".chars() {
             assert_eq!(script_of(ch), None, "{ch:?}");
         }
     }

@@ -46,14 +46,13 @@ pub(crate) fn find_majority_script(
     }
 
     // Only one script can have the majority. Guess that it is the script of the first letter that is not Latin.
-    // Skip fullwidth forms: they count as Hangul, but Chinese and Japanese texts have them as punctuation.
     // Don't search for long: some texts don't have such a letter at all, e.g. a list of Vietnamese names.
     let &(first, last, script) = text
         .chars()
         .filter(|ch| !ch.is_ascii())
         .take(10)
         .filter_map(find_range)
-        .find(|&&(first, _, script)| script != Script::Latin && first != '\u{FF00}')?;
+        .find(|&&(_, _, script)| script != Script::Latin)?;
 
     // Hiragana and Katakana
     if script == Script::Mandarin && count_range(text, '\u{3040}', '\u{30FF}') > 0 {
