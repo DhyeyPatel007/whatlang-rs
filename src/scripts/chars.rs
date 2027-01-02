@@ -30,7 +30,7 @@ pub(crate) const LATIN_AND_CYRILLIC: [char; 2] = ['\u{1D2B}', '\u{1D78}'];
 /// * Sinhala: <https://en.wikipedia.org/wiki/Sinhala_(Unicode_block)>
 /// * Tamil: <https://en.wikipedia.org/wiki/Tamil_(Unicode_block)>
 /// * Thai: <https://en.wikipedia.org/wiki/Thai_(Unicode_block)>
-static RANGES: [ScriptRange; 64] = [
+static RANGES: [ScriptRange; 65] = [
     ('A', 'Z', Latin),
     ('a', 'z', Latin),
     ('\u{0080}', '\u{02AF}', Latin),
@@ -76,7 +76,8 @@ static RANGES: [ScriptRange; 64] = [
     ('\u{3040}', '\u{309F}', Hiragana),
     ('\u{30A0}', '\u{30FF}', Katakana),
     ('\u{3130}', '\u{318F}', Hangul),
-    ('\u{3200}', '\u{32FF}', Hangul),
+    ('\u{3200}', '\u{321E}', Hangul),
+    ('\u{3260}', '\u{327F}', Hangul),
     ('\u{3400}', '\u{4DB5}', Mandarin),
     ('\u{4E00}', '\u{9FCC}', Mandarin),
     ('\u{A640}', '\u{A69D}', Cyrillic),
@@ -157,7 +158,7 @@ mod tests {
             (Bengali, "ই"),
             (Katakana, "カ"),
             (Hiragana, "ひ"),
-            (Hangul, "ᄁ한"),
+            (Hangul, "ᄁ한㈀㉠"),
             (Greek, "φ"),
             (Kannada, "ಡ"),
             (Tamil, "ஐ"),
@@ -175,7 +176,7 @@ mod tests {
             }
         }
 
-        for ch in "\0 1-@[`{\u{7F}\u{9FCD}。\u{1F600}\u{10FFFF}".chars() {
+        for ch in "\0 1-@[`{\u{7F}\u{9FCD}。㊑㈠\u{1F600}\u{10FFFF}".chars() {
             assert_eq!(script_of(ch), None, "{ch:?}");
         }
     }
